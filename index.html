@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CentricCare — Reception Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+        <div class="logo">Centric<span>Care</span></div>
+        <div class="topbar-date">TUE 14/04/2026</div>
+
+        <div class="search-wrap">
+            <span class="ico">⌕</span>
+            <input type="text" placeholder="Search patient, ID, or doctor…" id="searchInput">
+            <span class="search-hint">Ctrl+F</span>
+        </div>
+
+        <div class="topbar-right">
+            <div class="wait-pill">
+                <span class="dot"></span>
+                Avg wait: <strong>12 min</strong>
+            </div>
+            <button class="btn-new" onclick="openModal()">+ New Booking</button>
+            <div class="avatar" title="HMISnew">HM</div>
+        </div>
+    </header>
+
+    <!--  DEPT TABS  -->
+    <nav class="dept-tabs">
+        <div class="dept-tab active">All Departments</div>
+        <div class="dept-tab">🫀 Cardiology</div>
+        <div class="dept-tab">🦷 Dental</div>
+        <div class="dept-tab">🧠 Neurology</div>
+    </nav>
+
+    <!--  MAIN  -->
+    <div class="main">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-section">
+                <div class="sidebar-label">Calendar</div>
+                <div class="mini-cal">
+                    <div class="mini-cal-header">
+                        <button class="mini-cal-nav">‹</button>
+                        <span>Apr 2026</span>
+                        <button class="mini-cal-nav">›</button>
+                    </div>
+                    <div class="cal-grid">
+                        <div class="cal-day-name">S</div>
+                        <div class="cal-day-name">M</div>
+                        <div class="cal-day-name">T</div>
+                        <div class="cal-day-name">W</div>
+                        <div class="cal-day-name">T</div>
+                        <div class="cal-day-name">F</div>
+                        <div class="cal-day-name">S</div>
+                        <div class="cal-day"></div>
+                        <div class="cal-day"></div>
+                        <div class="cal-day">1</div>
+                        <div class="cal-day">2</div>
+                        <div class="cal-day">3</div>
+                        <div class="cal-day">4</div>
+                        <div class="cal-day">5</div>
+                        <div class="cal-day">6</div>
+                        <div class="cal-day">7</div>
+                        <div class="cal-day">8</div>
+                        <div class="cal-day">9</div>
+                        <div class="cal-day">10</div>
+                        <div class="cal-day">11</div>
+                        <div class="cal-day">12</div>
+                        <div class="cal-day">13</div>
+                        <div class="cal-day today has-appts">14</div>
+                        <div class="cal-day has-appts">15</div>
+                        <div class="cal-day has-appts">16</div>
+                        <div class="cal-day">17</div>
+                        <div class="cal-day">18</div>
+                        <div class="cal-day">19</div>
+                        <div class="cal-day">20</div>
+                        <div class="cal-day">21</div>
+                        <div class="cal-day">22</div>
+                        <div class="cal-day">23</div>
+                        <div class="cal-day">24</div>
+                        <div class="cal-day">25</div>
+                        <div class="cal-day">26</div>
+                        <div class="cal-day">27</div>
+                        <div class="cal-day">28</div>
+                        <div class="cal-day">29</div>
+                        <div class="cal-day">30</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-label">Doctors on Duty</div>
+                <div class="doctor-list">
+                    <div class="doctor-item active">
+                        <div class="doctor-dot" style="background:#4e8cff"></div>
+                        <div class="doctor-name">Dr. Ahmed Mohamed</div>
+                        <div class="doctor-count">17/35</div>
+                    </div>
+                    <div class="doctor-item">
+                        <div class="doctor-dot" style="background:#22c55e"></div>
+                        <div class="doctor-name">Dr. Ahmed Mohamed</div>
+                        <div class="doctor-count">12/30</div>
+                    </div>
+                    <div class="doctor-item">
+                        <div class="doctor-dot" style="background:#a78bfa"></div>
+                        <div class="doctor-name">Dr. Ahmed Mohamed</div>
+                        <div class="doctor-count">35/35</div>
+                    </div>
+                    <div class="doctor-item">
+                        <div class="doctor-dot" style="background:#f59e0b"></div>
+                        <div class="doctor-name">Dr. Ahmed Mohamed</div>
+                        <div class="doctor-count">28/35</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-label">Status Legend</div>
+                <div class="legend">
+                    <div class="legend-row">
+                        <div class="legend-dot" style="background:var(--amber)"></div> Waiting / Arrived
+                    </div>
+                    <div class="legend-row">
+                        <div class="legend-dot" style="background:var(--accent)"></div> Arrived (confirmed)
+                    </div>
+                    <div class="legend-row">
+                        <div class="legend-dot" style="background:var(--green)"></div> Paid & Ready
+                    </div>
+                    <div class="legend-row">
+                        <div class="legend-dot" style="background:#2dd4bf"></div> Prepared
+                    </div>
+                    <div class="legend-row">
+                        <div class="legend-dot" style="background:#a78bfa"></div> Booking in progress
+                    </div>
+                    <div class="legend-row">
+                        <div class="legend-dot" style="background:var(--grey)"></div> Seen / Done
+                    </div>
+                    <div class="legend-row">
+                        <div class="legend-dot" style="background:transparent;border:1px dashed var(--muted)"></div>
+                        Available slot
+                    </div>
+                </div>
+            </div>
+
+
+        </aside>
+
+        <!-- SCHEDULE AREA -->
+        <div class="schedule-area">
+
+            <!-- Alert banner -->
+            <div class="alert-banner">
+                ⚠ Dr. Ahmed Mohamed (Cardiology) is running <strong style="margin:0 4px">22 min</strong> behind
+                schedule — consider notifying waiting patients.
+            </div>
+
+            <!--  CARDIOLOGY  -->
+            <div
+                style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 2px">
+                🫀 Cardiology</div>
+            <div class="columns-wrap">
+
+                <!-- Dr. Khaled Col 1 -->
+                <div class="doc-col">
+                    <div class="doc-col-header">
+                        <div class="doc-col-name">Dr. Ahmed Mohamed</div>
+                        <div class="doc-col-meta">
+                            <div class="doc-slots-badge">17 / 35</div>
+                            <div class="doc-wait critical"><span class="dot"></span> Wait: 10:50 min</div>
+                        </div>
+                    </div>
+                    <div class="slots-list">
+                        <div class="slot empty" onclick="openModal('10:30','cardiology')">
+                            <div class="slot-time">10:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">+</div>
+                            </div>
+                        </div>
+                        <div class="slot seen">
+                            <div class="slot-time">11:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Follow-up</div>
+                            </div>
+                            <div class="slot-badge">Seen</div>
+                        </div>
+                        <div class="slot waiting">
+                            <div class="slot-time">11:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">SAhmed Mohamed</div>
+                                <div class="slot-type">Consultation</div>
+                            </div>
+                            <div class="slot-badge">Waiting</div>
+                        </div>
+                        <div class="slot booking">
+                            <div class="slot-time">12:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Cardio Echo</div>
+                            </div>
+                            <div class="slot-badge">Booking</div>
+                        </div>
+                        <div class="slot paid">
+                            <div class="slot-time">12:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">ECG</div>
+                            </div>
+                            <div class="slot-badge">Paid</div>
+                        </div>
+                        <div class="slot booking">
+                            <div class="slot-time">13:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Cardio Echo</div>
+                            </div>
+                            <div class="slot-badge">Booking</div>
+                        </div>
+                        <div class="slot prepared">
+                            <div class="slot-time">13:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">New Patient</div>
+                            </div>
+                            <div class="slot-badge">Prepared</div>
+                        </div>
+                        <div class="slot arrived">
+                            <div class="slot-time">14:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Follow-up</div>
+                            </div>
+                            <div class="slot-badge">Arrived</div>
+                        </div>
+                        <div class="slot empty" onclick="openModal('14:30','cardiology')">
+                            <div class="slot-time">14:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">+</div>
+                            </div>
+                        </div>
+                        <div class="slot empty" onclick="openModal('15:00','cardiology')">
+                            <div class="slot-time">15:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Khaled Col 2 -->
+                <div class="doc-col">
+                    <div class="doc-col-header">
+                        <div class="doc-col-name">Dr. Ahmed Mohamed</div>
+                        <div class="doc-col-meta">
+                            <div class="doc-slots-badge full">35 / 35</div>
+                            <div class="doc-wait ok"><span class="dot"></span> Wait: 3:04 min</div>
+                        </div>
+                    </div>
+                    <div class="slots-list">
+                        <div class="slot empty" onclick="openModal('10:30','cardiology')">
+                            <div class="slot-time">10:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">+</div>
+                            </div>
+                        </div>
+                        <div class="slot seen">
+                            <div class="slot-time">11:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Cardio Check</div>
+                            </div>
+                            <div class="slot-badge">Seen</div>
+                        </div>
+                        <div class="slot paid">
+                            <div class="slot-time">11:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Echo</div>
+                            </div>
+                            <div class="slot-badge">Paid</div>
+                        </div>
+                        <div class="slot arrived">
+                            <div class="slot-time">12:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Consultation</div>
+                            </div>
+                            <div class="slot-badge">Arrived</div>
+                        </div>
+                        <div class="slot waiting">
+                            <div class="slot-time">12:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Follow-up</div>
+                            </div>
+                            <div class="slot-badge">Waiting</div>
+                        </div>
+                        <div class="slot prepared">
+                            <div class="slot-time">13:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">New Patient</div>
+                            </div>
+                            <div class="slot-badge">Prepared</div>
+                        </div>
+                        <div class="slot seen">
+                            <div class="slot-time">13:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">ECG</div>
+                            </div>
+                            <div class="slot-badge">Seen</div>
+                        </div>
+                        <div class="slot arrived">
+                            <div class="slot-time">14:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Follow-up</div>
+                            </div>
+                            <div class="slot-badge">Arrived</div>
+                        </div>
+                        <div class="slot empty" onclick="openModal('14:30','cardiology')">
+                            <div class="slot-time">14:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">+</div>
+                            </div>
+                        </div>
+                        <div class="slot empty" onclick="openModal('15:00','cardiology')">
+                            <div class="slot-time">15:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Khaled Col 3 -->
+                <div class="doc-col">
+                    <div class="doc-col-header">
+                        <div class="doc-col-name">Dr. Ahmed Mohamed</div>
+                        <div class="doc-col-meta">
+                            <div class="doc-slots-badge full">35 / 35</div>
+                            <div class="doc-wait ok"><span class="dot"></span> Wait: 3:04 min</div>
+                        </div>
+                    </div>
+                    <div class="slots-list">
+                        <div class="slot arrived">
+                            <div class="slot-time">11:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Consultation</div>
+                            </div>
+                            <div class="slot-badge">Arrived</div>
+                        </div>
+                        <div class="slot seen">
+                            <div class="slot-time">12:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Follow-up</div>
+                            </div>
+                            <div class="slot-badge">Seen</div>
+                        </div>
+                        <div class="slot booking">
+                            <div class="slot-time">12:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Echo</div>
+                            </div>
+                            <div class="slot-badge">Booking</div>
+                        </div>
+                        <div class="slot arrived">
+                            <div class="slot-time">13:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">New Patient</div>
+                            </div>
+                            <div class="slot-badge">Arrived</div>
+                        </div>
+                        <div class="slot paid">
+                            <div class="slot-time">13:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">ECG</div>
+                            </div>
+                            <div class="slot-badge">Paid</div>
+                        </div>
+                        <div class="slot empty" onclick="openModal('14:00','cardiology')">
+                            <div class="slot-time">14:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">+</div>
+                            </div>
+                        </div>
+                        <div class="slot empty" onclick="openModal('14:30','cardiology')">
+                            <div class="slot-time">14:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--  DENTAL  -->
+            <div
+                style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:4px 2px 0">
+                🦷 Dental</div>
+            <div class="columns-wrap">
+                <div class="doc-col">
+                    <div class="doc-col-header">
+                        <div class="doc-col-name">Dr. Ahmed Mohamed</div>
+                        <div class="doc-col-meta">
+                            <div class="doc-slots-badge full">35 / 35</div>
+                            <div class="doc-wait ok"><span class="dot"></span> Wait: 3:04 min</div>
+                        </div>
+                    </div>
+                    <div class="slots-list">
+                        <div class="slot booking">
+                            <div class="slot-time">11:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Cleaning</div>
+                            </div>
+                            <div class="slot-badge">Booking</div>
+                        </div>
+                        <div class="slot paid">
+                            <div class="slot-time">12:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">X-Ray</div>
+                            </div>
+                            <div class="slot-badge">Paid</div>
+                        </div>
+                        <div class="slot waiting">
+                            <div class="slot-time">12:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Filling</div>
+                            </div>
+                            <div class="slot-badge">Waiting</div>
+                        </div>
+                        <div class="slot prepared">
+                            <div class="slot-time">13:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Extraction</div>
+                            </div>
+                            <div class="slot-badge">Prepared</div>
+                        </div>
+                        <div class="slot seen">
+                            <div class="slot-time">13:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Consultation</div>
+                            </div>
+                            <div class="slot-badge">Seen</div>
+                        </div>
+                        <div class="slot arrived">
+                            <div class="slot-time">14:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Check-up</div>
+                            </div>
+                            <div class="slot-badge">Arrived</div>
+                        </div>
+                        <div class="slot empty" onclick="openModal('14:30','dental')">
+                            <div class="slot-time">14:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">+</div>
+                            </div>
+                        </div>
+                        <div class="slot empty" onclick="openModal('15:00','dental')">
+                            <div class="slot-time">15:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--  NEUROLOGY  -->
+            <div
+                style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:4px 2px 0">
+                🧠 Neurology</div>
+            <div class="columns-wrap">
+                <div class="doc-col">
+                    <div class="doc-col-header">
+                        <div class="doc-col-name">Dr. Ahmed Mohamed</div>
+                        <div class="doc-col-meta">
+                            <div class="doc-slots-badge full">35 / 35</div>
+                            <div class="doc-wait ok"><span class="dot"></span> Wait: 3:04 min</div>
+                        </div>
+                    </div>
+                    <div class="slots-list">
+                        <div class="slot arrived">
+                            <div class="slot-time">11:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed-Din M.</div>
+                                <div class="slot-type">EEG</div>
+                            </div>
+                            <div class="slot-badge">Arrived</div>
+                        </div>
+                        <div class="slot booking">
+                            <div class="slot-time">12:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Consultation</div>
+                            </div>
+                            <div class="slot-badge">Booking</div>
+                        </div>
+                        <div class="slot paid">
+                            <div class="slot-time">12:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Follow-up</div>
+                            </div>
+                            <div class="slot-badge">Paid</div>
+                        </div>
+                        <div class="slot prepared">
+                            <div class="slot-time">13:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">New Patient</div>
+                            </div>
+                            <div class="slot-badge">Prepared</div>
+                        </div>
+                        <div class="slot seen">
+                            <div class="slot-time">13:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">MRI Review</div>
+                            </div>
+                            <div class="slot-badge">Seen</div>
+                        </div>
+                        <div class="slot waiting">
+                            <div class="slot-time">14:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">Ahmed Mohamed</div>
+                                <div class="slot-type">Consultation</div>
+                            </div>
+                            <div class="slot-badge">Waiting</div>
+                        </div>
+                        <div class="slot empty" onclick="openModal('14:30','neurology')">
+                            <div class="slot-time">14:30</div>
+                            <div class="slot-body">
+                                <div class="slot-name">+</div>
+                            </div>
+                        </div>
+                        <div class="slot empty" onclick="openModal('15:00','neurology')">
+                            <div class="slot-time">15:00</div>
+                            <div class="slot-body">
+                                <div class="slot-name">+</div>
+                            </div>
+                        </div>
+                    </div><!-- /main -->
+
+                    <!-- KEYBOARD SHORTCUTS STRIP -->
+                    <div class="shortcuts-strip">
+                        <div class="shortcut"><span class="key">Ctrl+F</span> Search</div>
+                        <div class="shortcut"><span class="key">N</span> New Booking</div>
+                        <div class="shortcut"><span class="key">S</span> Toggle Sidebar</div>
+                        <div class="shortcut"><span class="key">Esc</span> Close</div>
+                    </div>
+
+                    <!-- QUICK BOOK MODAL -->
+                    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+                        <div class="modal">
+                            <div class="modal-title">Quick Book</div>
+                            <div class="modal-sub" id="modalSub">New appointment</div>
+
+                            <!-- Step 1: Department -->
+                            <div class="form-group">
+                                <div class="form-label">Department</div>
+                                <div class="dept-chips">
+                                    <div class="dept-chip" data-dept="cardiology" onclick="selectDept(this)">
+                                        <span class="chip-icon">🫀</span> Cardiology
+                                    </div>
+                                    <div class="dept-chip" data-dept="dental" onclick="selectDept(this)">
+                                        <span class="chip-icon">🦷</span> Dental
+                                    </div>
+                                    <div class="dept-chip" data-dept="neurology" onclick="selectDept(this)">
+                                        <span class="chip-icon">🧠</span> Neurology
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Doctor (revealed after dept selected) -->
+                            <div class="doctor-field" id="doctorField">
+                                <div class="form-label">Doctor</div>
+                                <div class="doctor-select-wrap" style="margin-top:5px">
+                                    <select class="form-input" id="doctorSelect" style="cursor:pointer">
+                                        <option value="" disabled selected>Select a doctor…</option>
+                                    </select>
+                                    <span class="select-arrow">▾</span>
+                                </div>
+                            </div>
+
+                            <!-- Patient ID -->
+                            <div class="form-group">
+                                <div class="form-label">Patient ID</div>
+                                <input class="form-input" type="text" placeholder="e.g. P-00234" id="patientId">
+                            </div>
+
+                            <!-- Time + Type -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <div class="form-label">Time Slot</div>
+                                    <input class="form-input" type="text" id="slotTime" placeholder="10:30">
+                                </div>
+                                <div class="form-group">
+                                    <div class="form-label">Type</div>
+                                    <select class="form-input" style="cursor:pointer">
+                                        <option>Consultation</option>
+                                        <option>Follow-up</option>
+                                        <option>New Patient</option>
+                                        <option>Emergency</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Notes -->
+                            <div class="form-group" style="margin-bottom:0">
+                                <div class="form-label">Notes</div>
+                                <input class="form-input" type="text" placeholder="Optional notes…">
+                            </div>
+
+                            <div class="modal-actions">
+                                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                                <button class="btn-confirm" onclick="closeModal()">Confirm Booking</button>
+                            </div>
+                        </div>
+                    </div>
+
+
+</body>
+
+</html>
